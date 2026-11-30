@@ -1,5 +1,86 @@
 [
  {
+  "at": "2026-11-30T18:46:09.173Z",
+  "slot": "2026-11-30T18:00:00.000Z",
+  "trigger": "schedule",
+  "lateMin": 44,
+  "posted": true,
+  "from": 1796018400000,
+  "to": 1796061600000,
+  "opportunities": 3,
+  "total": 34.42,
+  "spreadOnly": 117,
+  "thinPrints": 20,
+  "pairs": 63,
+  "best": [
+   {
+    "asset": "SKHYNIX",
+    "rich": "Hyperliquid XYZ",
+    "cheap": "Hyperliquid EntropyIO",
+    "net": 13.5,
+    "grossUsd": 24.88,
+    "feeUsd": 3.6,
+    "bookUsd": 7.78,
+    "crossBps": 3.9,
+    "reason": "flipped",
+    "tIn": 1796037600000,
+    "tOut": 1796049300000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   },
+   {
+    "asset": "SKHYNIX",
+    "rich": "Hyperliquid XYZ",
+    "cheap": "Hyperliquid EntropyIO",
+    "net": 10.84,
+    "grossUsd": 21.52,
+    "feeUsd": 3.6,
+    "bookUsd": 7.07,
+    "crossBps": 3.5,
+    "reason": "flipped",
+    "tIn": 1796031300000,
+    "tOut": 1796049300000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   },
+   {
+    "asset": "SKHYNIX",
+    "rich": "Lighter",
+    "cheap": "Hyperliquid EntropyIO",
+    "net": 10.08,
+    "grossUsd": 19.68,
+    "feeUsd": 1.8,
+    "bookUsd": 7.8,
+    "crossBps": 3.9,
+    "reason": "converged",
+    "tIn": 1796031300000,
+    "tOut": 1796049300000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   }
+  ],
+  "tweetIds": [
+   "2127474240458723451",
+   "2127474247970820368",
+   "2127474255575027835",
+   "2127474263326183668",
+   "2127474271425347587"
+  ],
+  "posts": [
+   "Same stock, two exchanges, two prices. I track 63 stock, index, FX and commodity perps on Hyperliquid and Lighter to see if those gaps can actually be traded after fees and spreads.\n\nDaytime (06:00–18:00 UTC): 3 trades cleared the bar (SK Hynix), +$34 combined on $10k a side.",
+   "SK Hynix: Hyperliquid's XYZ listing traded 0.21% above EntropyIO's for 1h+ during European hours, peaking at 0.57%.\n\nShort XYZ at $928.50, long EntropyIO at $926.59. The gap closed and overshot by 0.04% within 3.3h.\n\nOn $10k a side: +$25 gross, −$12 fees and spread (est.), +$1…",
+   "Hyperliquid's Paragon market is the rich venue: its listings sat a median 0.08% above the same assets elsewhere. But its books cost 0.15% to get in and out of $10k, vs 0.02% on XYZ, which wipes out the whole premium.",
+   "Funding: SK Hynix paid 40% a year on EntropyIO vs -151% on XYZ. The carry is worth ≈$52/day per $10k, but the price gap between those two swung 0.80% (≈$80) in the same 12h.\n\nPattern: 17 of the last 24 trades started during the weekend.",
+   "Scorecard, last 3 days: 24 trades, 11 profitable, +$146 net on $10k a side.\n\nThe rule: at least 0.10% left after crossing both order books, held for an hour, real volume on both sides, closed the same day. Market orders, fees included.\n\nSimulated, not advice."
+  ]
+ },
+ {
   "at": "2026-11-11T14:16:24.200Z",
   "slot": "2026-11-11T06:00:00.000Z",
   "trigger": "manual",
