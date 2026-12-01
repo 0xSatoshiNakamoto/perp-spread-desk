@@ -1,5 +1,67 @@
 [
  {
+  "at": "2026-12-01T08:31:13.705Z",
+  "slot": "2026-12-01T06:00:00.000Z",
+  "trigger": "schedule",
+  "lateMin": 150,
+  "posted": true,
+  "from": 1796061600000,
+  "to": 1796104800000,
+  "opportunities": 2,
+  "total": 10.59,
+  "spreadOnly": 87,
+  "thinPrints": 17,
+  "pairs": 60,
+  "best": [
+   {
+    "asset": "SKHYNIX",
+    "rich": "Lighter",
+    "cheap": "Hyperliquid EntropyIO",
+    "net": 7.19,
+    "grossUsd": 16.61,
+    "feeUsd": 1.8,
+    "bookUsd": 7.63,
+    "crossBps": 3.8,
+    "reason": "converged",
+    "tIn": 1796073300000,
+    "tOut": 1796084700000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   },
+   {
+    "asset": "SKHYNIX",
+    "rich": "Hyperliquid XYZ",
+    "cheap": "Hyperliquid EntropyIO",
+    "net": 3.41,
+    "grossUsd": 14.7,
+    "feeUsd": 3.62,
+    "bookUsd": 7.67,
+    "crossBps": 3.8,
+    "reason": "converged",
+    "tIn": 1796074800000,
+    "tOut": 1796084100000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   }
+  ],
+  "tweetIds": [
+   "2127681886029742334",
+   "2127681893529219117",
+   "2127681900957377011",
+   "2127681908494549404"
+  ],
+  "posts": [
+   "Same stock, two exchanges, two prices. I track 60 stock, index, FX and commodity perps on Hyperliquid and Lighter to see if those gaps can actually be traded after fees and spreads.\n\nOvernight (18:00–06:00 UTC): 2 trades cleared the bar (SK Hynix), +$11 combined on $10k a side.",
+   "SK Hynix: Lighter traded 0.15% above Hyperliquid's EntropyIO listing for 1h+ during US after-hours, peaking at 0.25%.\n\nShort Lighter at $936.12, long EntropyIO at $934.68. The gap closed to 0.01% within 3.2h.\n\nOn $10k a side: +$17 gross, −$10 fees and spread (est.), +$7 net.",
+   "Funding: TTWO paid -0% a year on XYZ vs -108% on Paragon. Shorts pay on both venues: a crowded short. The carry is worth ≈$30/day per $10k, but the price gap between those two swung 0.39% (≈$39) in the same 12h.\n\nPattern: 19 of the last 27 trades started during the weekend.",
+   "Scorecard, last 3 days: 27 trades, 16 profitable, +$199 net on $10k a side.\n\nThe rule: at least 0.10% left after crossing both order books, held for an hour, real volume on both sides, closed the same day. Market orders, fees included.\n\nSimulated, not advice."
+  ]
+ },
+ {
   "at": "2026-11-30T18:46:09.173Z",
   "slot": "2026-11-30T18:00:00.000Z",
   "trigger": "schedule",
