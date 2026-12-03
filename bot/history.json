@@ -1,5 +1,84 @@
 [
  {
+  "at": "2026-12-03T06:39:09.391Z",
+  "slot": "2026-12-03T06:00:00.000Z",
+  "trigger": "schedule",
+  "lateMin": 38,
+  "posted": true,
+  "from": 1796234400000,
+  "to": 1796277600000,
+  "opportunities": 3,
+  "total": 36.05,
+  "spreadOnly": 97,
+  "thinPrints": 13,
+  "pairs": 64,
+  "best": [
+   {
+    "asset": "SKHYNIX",
+    "rich": "Lighter",
+    "cheap": "Hyperliquid EntropyIO",
+    "net": 19.62,
+    "grossUsd": 28.18,
+    "feeUsd": 1.81,
+    "bookUsd": 6.75,
+    "crossBps": 3.4,
+    "reason": "converged",
+    "tIn": 1796246400000,
+    "tOut": 1796257800000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   },
+   {
+    "asset": "SKHYNIX",
+    "rich": "Lighter",
+    "cheap": "Hyperliquid EntropyIO",
+    "net": 10.45,
+    "grossUsd": 19.47,
+    "feeUsd": 1.82,
+    "bookUsd": 7.21,
+    "crossBps": 3.6,
+    "reason": "converged",
+    "tIn": 1796254200000,
+    "tOut": 1796257800000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   },
+   {
+    "asset": "UNITREE",
+    "rich": "Lighter",
+    "cheap": "Hyperliquid XYZ",
+    "net": 5.99,
+    "grossUsd": 36.27,
+    "feeUsd": 1.78,
+    "bookUsd": 28.5,
+    "crossBps": 14.4,
+    "reason": "flipped",
+    "tIn": 1796270700000,
+    "tOut": 1796276400000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   }
+  ],
+  "tweetIds": [
+   "2128378458451656778",
+   "2128378465699377569",
+   "2128378472963977593",
+   "2128378480442380565"
+  ],
+  "posts": [
+   "Same stock, two exchanges, two prices. I track 64 stock, index, FX and commodity perps on Hyperliquid and Lighter to see if those gaps can actually be traded after fees and spreads.\n\nOvernight (18:00–06:00 UTC): 3 trades cleared the bar (SK Hynix, UNITREE), +$36 combined on $10…",
+   "SK Hynix: Lighter traded 0.27% above Hyperliquid's EntropyIO listing for 1h+ during US after-hours.\n\nShort Lighter at $969.89, long EntropyIO at $967.30. The gap closed to 0.01% within 3.2h.\n\nOn $10k a side: +$28 gross, −$9 fees and spread (est.), +$19 net.",
+   "Funding: NET paid 159% a year on Paragon vs 8% on XYZ. Longs pay on both venues: a crowded long. The carry is worth ≈$41/day per $10k, but the price gap between those two swung 1.11% (≈$111) in the same 12h.",
+   "Scorecard, last 3 days: 14 trades, 12 profitable, +$102 net on $10k a side.\n\nThe rule: at least 0.10% left after crossing both order books, held for an hour, real volume on both sides, closed the same day. Market orders, fees included.\n\nSimulated, not advice."
+  ]
+ },
+ {
   "at": "2026-12-01T08:31:13.705Z",
   "slot": "2026-12-01T06:00:00.000Z",
   "trigger": "schedule",
