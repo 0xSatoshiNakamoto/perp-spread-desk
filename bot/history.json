@@ -1,5 +1,32 @@
 [
  {
+  "at": "2026-12-07T18:49:54.325Z",
+  "slot": "2026-12-07T18:00:00.000Z",
+  "trigger": "schedule",
+  "lateMin": 48,
+  "posted": true,
+  "from": 1796623200000,
+  "to": 1796666400000,
+  "opportunities": 0,
+  "total": 0,
+  "spreadOnly": 100,
+  "thinPrints": 30,
+  "pairs": 69,
+  "best": [],
+  "tweetIds": [
+   "2130011908610916595",
+   "2130011915988713840",
+   "2130011923358142860",
+   "2130011930786210239"
+  ],
+  "posts": [
+   "Same stock, two exchanges, two prices. I track 69 stock, index, FX and commodity perps on Hyperliquid and Lighter to see if those gaps can actually be traded after fees and spreads.\n\nDaytime (06:00–18:00 UTC): nothing cleared the bar. The gaps that showed up were too small to s…",
+   "Closest miss: NBIS, XYZ vs EntropyIO, held a 0.11% gap for an hour but needed 0.15% to pay for crossing both books.",
+   "Funding: NATGAS paid -539% a year on Lighter vs -884% on XYZ. Shorts pay on both venues: a crowded short. The carry is worth ≈$95/day per $10k, but the price gap between those two swung 0.57% (≈$57) in the same 12h.\n\nPattern: 17 of the last 19 trades started during the weekend.",
+   "Scorecard, last 3 days: 19 trades, 18 profitable, +$188 net on $10k a side.\n\nThe rule: at least 0.10% left after crossing both order books, held for an hour, real volume on both sides, closed the same day. Market orders, fees included.\n\nSimulated, not advice."
+  ]
+ },
+ {
   "at": "2026-12-04T06:46:14.720Z",
   "slot": "2026-12-04T06:00:00.000Z",
   "trigger": "schedule",
