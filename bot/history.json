@@ -1,5 +1,32 @@
 [
  {
+  "at": "2026-12-09T20:16:46.450Z",
+  "slot": "2026-12-09T18:00:00.000Z",
+  "trigger": "schedule",
+  "lateMin": 135,
+  "posted": true,
+  "from": 1796796000000,
+  "to": 1796839200000,
+  "opportunities": 0,
+  "total": 0,
+  "spreadOnly": 57,
+  "thinPrints": 6,
+  "pairs": 62,
+  "best": [],
+  "tweetIds": [
+   "2130758545381769655",
+   "2130758553027981315",
+   "2130758560372150363",
+   "2130758567770882388"
+  ],
+  "posts": [
+   "Same stock, two exchanges, two prices. I track 62 stock, index, FX and commodity perps on Hyperliquid and Lighter to see if those gaps can actually be traded after fees and spreads.\n\nDaytime (06:00–18:00 UTC): nothing cleared the bar. The gaps that showed up were too small to s…",
+   "Closest miss: UNITREE, Paragon vs Lighter, held a 0.26% gap for an hour but needed 0.31% to pay for crossing both books.",
+   "Funding: SK Hynix paid 114% a year on XYZ vs 48% on EntropyIO. Longs pay on both venues: a crowded long. The carry is worth ≈$18/day per $10k, but the price gap between those two swung 0.60% (≈$60) in the same 12h.\n\nPattern: 3 of the last 4 trades started during the weekend.",
+   "Scorecard, last 3 days: 4 trades, 3 profitable, +$16 net on $10k a side.\n\nThe rule: at least 0.10% left after crossing both order books, held for an hour, real volume on both sides, closed the same day. Market orders, fees included.\n\nSimulated, not advice."
+  ]
+ },
+ {
   "at": "2026-12-08T06:05:06.727Z",
   "slot": "2026-12-08T06:00:00.000Z",
   "trigger": "schedule",
