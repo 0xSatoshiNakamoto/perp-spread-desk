@@ -1,5 +1,32 @@
 [
  {
+  "at": "2026-12-10T07:32:46.059Z",
+  "slot": "2026-12-10T06:00:00.000Z",
+  "trigger": "schedule",
+  "lateMin": 91,
+  "posted": true,
+  "from": 1796839200000,
+  "to": 1796882400000,
+  "opportunities": 0,
+  "total": 0,
+  "spreadOnly": 41,
+  "thinPrints": 0,
+  "pairs": 70,
+  "best": [],
+  "tweetIds": [
+   "2130928665190187184",
+   "2130928672626630781",
+   "2130928679845032009",
+   "2130928687210250344"
+  ],
+  "posts": [
+   "Same stock, two exchanges, two prices. I track 70 stock, index, FX and commodity perps on Hyperliquid and Lighter to see if those gaps can actually be traded after fees and spreads.\n\nOvernight (18:00–06:00 UTC): nothing cleared the bar. The gaps that showed up were too small to…",
+   "Closest miss: INTC, XYZ vs EntropyIO, held a 0.13% gap for an hour but needed 0.22% to pay for crossing both books.",
+   "Funding: DRAM paid 4% a year on Lighter vs -83% on EntropyIO. The carry is worth ≈$24/day per $10k, but the price gap between those two swung 0.51% (≈$51) in the same 12h.",
+   "Scorecard, last 3 days: 0 trades, 0 profitable, +$0 net on $10k a side.\n\nThe rule: at least 0.10% left after crossing both order books, held for an hour, real volume on both sides, closed the same day. Market orders, fees included.\n\nSimulated, not advice."
+  ]
+ },
+ {
   "at": "2026-12-09T20:16:46.450Z",
   "slot": "2026-12-09T18:00:00.000Z",
   "trigger": "schedule",
