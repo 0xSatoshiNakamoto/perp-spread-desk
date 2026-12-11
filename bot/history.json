@@ -1,5 +1,32 @@
 [
  {
+  "at": "2026-12-11T09:07:54.835Z",
+  "slot": "2026-12-11T06:00:00.000Z",
+  "trigger": "schedule",
+  "lateMin": 186,
+  "posted": true,
+  "from": 1796925600000,
+  "to": 1796968800000,
+  "opportunities": 0,
+  "total": 0,
+  "spreadOnly": 31,
+  "thinPrints": 0,
+  "pairs": 66,
+  "best": [],
+  "tweetIds": [
+   "2131314997389082679",
+   "2131315004745920646",
+   "2131315012002066560",
+   "2131315019363004534"
+  ],
+  "posts": [
+   "Same stock, two exchanges, two prices. I track 66 stock, index, FX and commodity perps on Hyperliquid and Lighter to see if those gaps can actually be traded after fees and spreads.\n\nOvernight (18:00–06:00 UTC): nothing cleared the bar. The gaps that showed up were too small to…",
+   "Closest miss: META, XYZ vs EntropyIO, held a 0.11% gap for an hour but needed 0.17% to pay for crossing both books.",
+   "Funding: SOXL paid 24% a year on EntropyIO vs -44% on XYZ. The carry is worth ≈$19/day per $10k, but the price gap between those two swung 1.63% (≈$163) in the same 12h.",
+   "Scorecard, last 3 days: 0 trades, 0 profitable, +$0 net on $10k a side.\n\nThe rule: at least 0.10% left after crossing both order books, held for an hour, real volume on both sides, closed the same day. Market orders, fees included.\n\nSimulated, not advice."
+  ]
+ },
+ {
   "at": "2026-12-10T07:32:46.059Z",
   "slot": "2026-12-10T06:00:00.000Z",
   "trigger": "schedule",
