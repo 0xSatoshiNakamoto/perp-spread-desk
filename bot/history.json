@@ -1,5 +1,84 @@
 [
  {
+  "at": "2026-12-12T09:23:13.408Z",
+  "slot": "2026-12-12T06:00:00.000Z",
+  "trigger": "schedule",
+  "lateMin": 202,
+  "posted": true,
+  "from": 1797012000000,
+  "to": 1797055200000,
+  "opportunities": 3,
+  "total": -87.24,
+  "spreadOnly": 24,
+  "thinPrints": 3,
+  "pairs": 61,
+  "best": [
+   {
+    "asset": "EWY",
+    "rich": "Lighter",
+    "cheap": "Hyperliquid XYZ",
+    "net": -7.63,
+    "grossUsd": 9.15,
+    "feeUsd": 1.8,
+    "bookUsd": 14.98,
+    "crossBps": 7.5,
+    "reason": "deadline",
+    "tIn": 1797015900000,
+    "tOut": 1797022800000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   },
+   {
+    "asset": "EWY",
+    "rich": "Hyperliquid EntropyIO",
+    "cheap": "Hyperliquid XYZ",
+    "net": -15.52,
+    "grossUsd": -1.41,
+    "feeUsd": 3.59,
+    "bookUsd": 10.52,
+    "crossBps": 5.3,
+    "reason": "deadline",
+    "tIn": 1797015000000,
+    "tOut": 1797022800000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   },
+   {
+    "asset": "IREN",
+    "rich": "Lighter",
+    "cheap": "Hyperliquid XYZ",
+    "net": -64.08,
+    "grossUsd": 1.64,
+    "feeUsd": 1.8,
+    "bookUsd": 63.93,
+    "crossBps": 32,
+    "reason": "deadline",
+    "tIn": 1797021300000,
+    "tOut": 1797022800000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   }
+  ],
+  "tweetIds": [
+   "2131681237563580608",
+   "2131681244882620498",
+   "2131681252549820904",
+   "2131681259982041298"
+  ],
+  "posts": [
+   "Same stock, two exchanges, two prices. I track 61 stock, index, FX and commodity perps on Hyperliquid and Lighter to see if those gaps can actually be traded after fees and spreads.\n\nOvernight (18:00–06:00 UTC): 3 trades cleared the bar (EWY, IREN), −$87 combined on $10k a side.",
+   "EWY: Lighter traded 0.27% above Hyperliquid's XYZ listing for 1h+ during US market hours.\n\nShort Lighter at $142.43, long XYZ at $142.05. The gap was still 0.18% wide at the end of the day, so it was closed there within 1.9h.\n\nOn $10k a side: +$9 gross, −$17 fees and spread (e…",
+   "Funding: EWY paid -63% a year on Lighter vs -232% on XYZ. Shorts pay on both venues: a crowded short. The carry is worth ≈$46/day per $10k, but the price gap between those two swung 0.24% (≈$24) in the same 12h.\n\nPattern: 4 of the last 5 trades started during US market hours.",
+   "Scorecard, last 3 days: 5 trades, 0 profitable, −$102 net on $10k a side.\n\nThe rule: at least 0.10% left after crossing both order books, held for an hour, real volume on both sides, closed the same day. Market orders, fees included.\n\nSimulated, not advice."
+  ]
+ },
+ {
   "at": "2026-12-11T09:07:54.835Z",
   "slot": "2026-12-11T06:00:00.000Z",
   "trigger": "schedule",
