@@ -1,5 +1,67 @@
 [
  {
+  "at": "2026-12-12T21:49:50.711Z",
+  "slot": "2026-12-12T18:00:00.000Z",
+  "trigger": "schedule",
+  "lateMin": 228,
+  "posted": true,
+  "from": 1797055200000,
+  "to": 1797098400000,
+  "opportunities": 2,
+  "total": -1.68,
+  "spreadOnly": 14,
+  "thinPrints": 5,
+  "pairs": 42,
+  "best": [
+   {
+    "asset": "EWY",
+    "rich": "Hyperliquid EntropyIO",
+    "cheap": "Hyperliquid XYZ",
+    "net": -0.66,
+    "grossUsd": 13.44,
+    "feeUsd": 3.6,
+    "bookUsd": 10.5,
+    "crossBps": 5.2,
+    "reason": "converged",
+    "tIn": 1797061800000,
+    "tOut": 1797077100000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   },
+   {
+    "asset": "EWY",
+    "rich": "Hyperliquid EntropyIO",
+    "cheap": "Hyperliquid XYZ",
+    "net": -1.03,
+    "grossUsd": 19.8,
+    "feeUsd": 3.6,
+    "bookUsd": 17.22,
+    "crossBps": 8.6,
+    "reason": "converged",
+    "tIn": 1797069000000,
+    "tOut": 1797077100000,
+    "costSrc": [
+     "measured",
+     "typical"
+    ]
+   }
+  ],
+  "tweetIds": [
+   "2131869130747761040",
+   "2131869138146517395",
+   "2131869145675231329",
+   "2131869153266917684"
+  ],
+  "posts": [
+   "Same stock, two exchanges, two prices. I track 42 stock, index, FX and commodity perps on Hyperliquid and Lighter to see if those gaps can actually be traded after fees and spreads.\n\nDaytime (06:00–18:00 UTC): 2 trades cleared the bar (EWY), −$2 combined on $10k a side.",
+   "EWY: Hyperliquid's EntropyIO listing traded 0.16% above XYZ's for 1h+ during the weekend, peaking at 0.23%.\n\nShort EntropyIO at $141.60, long XYZ at $141.37. The gap closed to 0.03% within 4.3h.\n\nOn $10k a side: +$13 gross, −$14 fees and spread (est.), −$1 net.",
+   "Funding: NATGAS paid 2% a year on XYZ vs -292% on Lighter. The carry is worth ≈$81/day per $10k, but the price gap between those two swung 0.31% (≈$31) in the same 12h.\n\nPattern: 7 of the last 12 trades started during the weekend.",
+   "Scorecard, last 3 days: 12 trades, 1 profitable, −$354 net on $10k a side.\n\nThe rule: at least 0.10% left after crossing both order books, held for an hour, real volume on both sides, closed the same day. Market orders, fees included.\n\nSimulated, not advice."
+  ]
+ },
+ {
   "at": "2026-12-12T09:23:13.408Z",
   "slot": "2026-12-12T06:00:00.000Z",
   "trigger": "schedule",
