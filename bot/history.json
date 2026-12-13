@@ -1,5 +1,50 @@
 [
  {
+  "at": "2026-12-13T07:30:01.867Z",
+  "slot": "2026-12-13T06:00:00.000Z",
+  "trigger": "schedule",
+  "lateMin": 89,
+  "posted": true,
+  "from": 1797098400000,
+  "to": 1797141600000,
+  "opportunities": 1,
+  "total": -7.39,
+  "spreadOnly": 15,
+  "thinPrints": 5,
+  "pairs": 40,
+  "best": [
+   {
+    "asset": "EWY",
+    "rich": "Lighter",
+    "cheap": "Hyperliquid XYZ",
+    "net": -7.39,
+    "grossUsd": 9.24,
+    "feeUsd": 1.8,
+    "bookUsd": 14.83,
+    "crossBps": 7.4,
+    "reason": "deadline",
+    "tIn": 1797099000000,
+    "tOut": 1797109200000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   }
+  ],
+  "tweetIds": [
+   "2132015139578593513",
+   "2132015147241640058",
+   "2132015154606854415",
+   "2132015162076913998"
+  ],
+  "posts": [
+   "Same stock, two exchanges, two prices. I track 40 stock, index, FX and commodity perps on Hyperliquid and Lighter to see if those gaps can actually be traded after fees and spreads.\n\nOvernight (18:00–06:00 UTC): one trade cleared the bar, in EWY.",
+   "EWY: Lighter traded 0.19% above Hyperliquid's XYZ listing for 1h+ during the weekend, peaking at 0.28%.\n\nShort Lighter at $140.92, long XYZ at $140.65. The gap was still 0.10% wide at the end of the day, so it was closed there within 2.8h.\n\nOn $10k a side: +$9 gross, −$17 fees…",
+   "Pattern: 8 of the last 13 trades started during the weekend.\n\nClosest miss: EWY, XYZ vs EntropyIO, held a 0.07% gap for an hour but needed 0.15% to pay for crossing both books.",
+   "Scorecard, last 3 days: 13 trades, 1 profitable, −$353 net on $10k a side.\n\nThe rule: at least 0.10% left after crossing both order books, held for an hour, real volume on both sides, closed the same day. Market orders, fees included.\n\nSimulated, not advice."
+  ]
+ },
+ {
   "at": "2026-12-12T21:49:50.711Z",
   "slot": "2026-12-12T18:00:00.000Z",
   "trigger": "schedule",
