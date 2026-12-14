@@ -46,6 +46,20 @@ const ST = {
 /* ===========================================================================
    DATA
    =========================================================================== */
+/* Like fetchJSON but keeps the body on a non-2xx, so the service's own error text
+   reaches the user instead of a bare status code. */
+const fetchJSONLoose = async (url, ms = 20000) => {
+  const ac = new AbortController();
+  const t = setTimeout(() => ac.abort(), ms);
+  try {
+    const r = await fetch(url, { signal: ac.signal, mode: "cors" });
+    let body = null;
+    try { body = await r.json(); } catch (_) { /* not JSON */ }
+    return { ok: r.ok, status: r.status, body };
+  } catch (e) {
+    return { ok: false, status: 0, body: null, netErr: e.name === "AbortError" ? "timed out" : "could not be reached" };
+  } finally { clearTimeout(t); }
+};
 const fetchJSON = async (url, ms = 15000) => {
   const ac = new AbortController();
   const t = setTimeout(() => ac.abort(), ms);
@@ -67,6 +81,54 @@ async function loadManifest() {
   return null;
 }
 
+/* ---------- where live data comes from ----------
+   Kept in this browser only (localStorage), never committed, never sent anywhere
+   except the service you point it at. Either one makes the ticker box work for
+   ANY symbol; you do not need both, and you do not need either to use the watchlist. */
+const SKEY = "voldesk.source";
+function loadSettings() {
+  try { return { workerBase: "", tdKey: "", ...JSON.parse(localStorage.getItem(SKEY) || "{}") }; }
+  catch (_) { return { workerBase: "", tdKey: "" }; }
+}
+function saveSettings(v) {
+  try { localStorage.setItem(SKEY, JSON.stringify(v)); } catch (_) { /* private mode: keep it in memory */ }
+  ST.settings = v;
+}
+const workerBase = () => (ST.settings?.workerBase || WORKER_BASE || "").replace(/\/$/, "");
+const tdKey = () => (ST.settings?.tdKey || "").trim();
+
+/* Twelve Data: free key, sends CORS, so the browser can call it directly. */
+async function fromTwelveData(sym) {
+  const u = `https://api.twelvedata.com/time_series?symbol=${encodeURIComponent(sym)}`
+          + `&interval=1day&outputsize=5000&order=ASC&apikey=${encodeURIComponent(tdKey())}`;
+  const res = await fetchJSONLoose(u);
+  if (res.netErr) throw new Error(`Twelve Data ${res.netErr}`);
+  const j = res.body;
+  if (!j) throw new Error(`Twelve Data replied with HTTP ${res.status} and no readable body`);
+  if (j.status === "error" || !Array.isArray(j.values))
+    throw new Error(j.message ? `Twelve Data: ${j.message}` : `Twelve Data returned no series for ${sym}`);
+  const rows = [];
+  for (const v of j.values) {
+    const o = +v.open, h = +v.high, l = +v.low, c = +v.close;
+    if (![o, h, l, c].every(x => isFinite(x) && x > 0) || h < l) continue;
+    rows.push([v.datetime.slice(0, 10), +o.toFixed(4), +h.toFixed(4), +l.toFixed(4), +c.toFixed(4)]);
+  }
+  rows.sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  if (rows.length < 60) throw new Error(`Twelve Data returned only ${rows.length} usable bars for ${sym}`);
+  return { symbol: (j.meta && j.meta.symbol) || sym, name: (j.meta && j.meta.symbol) || sym,
+           currency: (j.meta && j.meta.currency) || "USD", exchange: (j.meta && j.meta.exchange) || "",
+           updated: new Date().toISOString(), rows };
+}
+async function fromWorker(sym) {
+  const res = await fetchJSONLoose(`${workerBase()}/vol/chart/${encodeURIComponent(sym)}?range=5y`);
+  if (res.netErr) throw new Error(`The worker ${res.netErr} — check the address, and that it is deployed`);
+  const j = res.body;
+  if (j && j.error) throw new Error(`Worker: ${j.error}`);
+  if (!res.ok) throw new Error(`Worker replied HTTP ${res.status}. If that is 404, the deployed worker predates the /vol/chart/ route — rerun "Deploy watcher".`);
+  if (!(j && j.rows && j.rows.length >= 60)) throw new Error(`Worker returned no usable series for ${sym}`);
+  return j;
+}
+
 /* Resolve a symbol: custom paste -> nightly/seed file -> worker (any symbol). */
 async function loadSymbol(sym, bases) {
   sym = sym.toUpperCase();
@@ -77,15 +139,17 @@ async function loadSymbol(sym, bases) {
       if (j?.rows?.length >= 60) return { ...j, via: label };
     } catch (_) { /* next */ }
   }
-  if (WORKER_BASE) {
-    const j = await fetchJSON(`${WORKER_BASE.replace(/\/$/, "")}/vol/chart/${encodeURIComponent(sym)}?range=5y`, 20000);
-    if (j?.error) throw new Error(j.error);
-    if (j?.rows?.length >= 60) return { ...j, via: "live" };
+  const tried = [];
+  if (workerBase()) {
+    try { return { ...(await fromWorker(sym)), via: "worker" }; }
+    catch (e) { tried.push(e.message); }
   }
-  throw new Error(
-    WORKER_BASE
-      ? `no data for ${sym}`
-      : `${sym} is not in the watchlist, and live lookup is off. Add it to vol/tickers.json, run the "Vol data" workflow with it, set WORKER_BASE in vol/config.js, or paste its OHLC.`);
+  if (tdKey()) {
+    try { return { ...(await fromTwelveData(sym)), via: "Twelve Data" }; }
+    catch (e) { tried.push(e.message); }
+  }
+  if (tried.length) throw new Error(tried.join(" · "));
+  throw new Error(`${sym} is not in the watchlist and no live source is set up yet. Click “Set up live tickers” in the sidebar — it takes about a minute and is remembered in this browser.`);
 }
 
 /* Full analysis of one symbol, memoised. */
@@ -1606,7 +1670,9 @@ function statusLine() {
     `<span>overnight <b>${pc(e._overnightShare, 0)}</b></span>`,
     g ? `<span>GARCH α+β <b>${num(g.persist, 3)}</b> · half-life <b>${num(g.halflife, 0)}d</b></span>` : "",
     `<span>models <b>${ST.selected.size}</b> of ${MODELS.length}</span>`,
-    WORKER_BASE ? `<span>live lookup <b>on</b></span>` : `<span>live lookup <b>off</b> — watchlist + paste only</span>`,
+    workerBase() ? `<span>live lookup <b>worker</b></span>`
+      : tdKey() ? `<span>live lookup <b>Twelve Data</b></span>`
+      : `<span>live lookup <b>off</b> — watchlist + paste only</span>`,
   ].filter(Boolean).join("");
 }
 function renderModelList() {
@@ -1713,7 +1779,78 @@ function bindSeg(id, key, after) {
   });
 }
 
+/* ---------- the data-source panel ---------- */
+function srcStatus() {
+  const el = $("srcStatus"); if (!el) return;
+  const w = workerBase(), k = tdKey();
+  if (w)      el.innerHTML = `<span style="color:var(--ok)">● Live via your worker.</span> Any ticker works.`;
+  else if (k) el.innerHTML = `<span style="color:var(--ok)">● Live via Twelve Data.</span> Any ticker works.`;
+  else        el.innerHTML = `<span style="color:var(--warn)">● Watchlist only.</span> ${ST.manifest.length} symbols,
+                              updated nightly. Set up a source to look up anything.`;
+  const b = $("srcBtn"); if (b) b.textContent = (w || k) ? "Change data source…" : "Set up live tickers…";
+}
+function openSource() {
+  const m = $("pasteModal"), st = ST.settings;
+  m.querySelector(".inner").innerHTML = `
+    <h3 style="margin-bottom:5px">Live ticker lookup</h3>
+    <p class="sub" style="font-size:12.5px;color:var(--muted);margin-bottom:13px">
+      A browser cannot call a market-data host directly — none of them send the CORS header that would allow it.
+      That is the only reason this page needs either of the two below. Pick <b>one</b>. It is saved in this
+      browser only and never leaves it except to the service you choose.
+      Without either, the ${ST.manifest.length}-symbol watchlist still works.</p>
+
+    <div style="border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:11px">
+      <b style="font-size:13px">Option A — a free Twelve Data key</b>
+      <p class="hint" style="margin:5px 0 9px">Quickest. Sign up, copy the key, paste it here. Their free tier
+        allows 8 calls a minute and 800 a day, which is far more than this page uses. It sends CORS, so the
+        request goes straight from your browser.
+        <a href="https://twelvedata.com/pricing" target="_blank" rel="noopener noreferrer">Get a free key →</a></p>
+      <input type="text" id="tdIn" placeholder="paste the API key" value="${esc(st.tdKey)}"
+        style="width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);font-family:var(--font-data);font-size:12px">
+    </div>
+
+    <div style="border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:11px">
+      <b style="font-size:13px">Option B — this repo's own Cloudflare worker</b>
+      <p class="hint" style="margin:5px 0 9px">No third-party key and no rate limit worth worrying about, because
+        it is yours. Add <code>CLOUDFLARE_API_TOKEN</code> and <code>CLOUDFLARE_ACCOUNT_ID</code> as repository
+        secrets, run the “Deploy watcher” workflow, then paste the <code>*.workers.dev</code> address here.</p>
+      <input type="text" id="wbIn" placeholder="https://perp-spread-watch.<subdomain>.workers.dev" value="${esc(st.workerBase)}"
+        style="width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--panel-2);font-family:var(--font-data);font-size:12px">
+    </div>
+
+    <div id="srcTest" style="font-size:12.5px;min-height:20px;margin-bottom:9px"></div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="srcSave" type="button">Test &amp; save</button>
+      <button class="btn ghost" id="srcClear" type="button">Clear</button>
+      <button class="btn ghost" id="srcCancel" type="button">Cancel</button>
+    </div>`;
+  m.classList.add("on");
+  const out = $("srcTest");
+  $("srcCancel").onclick = () => m.classList.remove("on");
+  $("srcClear").onclick = () => { saveSettings({ workerBase: "", tdKey: "" }); m.classList.remove("on"); srcStatus(); statusLine(); };
+  $("srcSave").onclick = async () => {
+    const next = { workerBase: $("wbIn").value.trim().replace(/\/$/, ""), tdKey: $("tdIn").value.trim() };
+    if (!next.workerBase && !next.tdKey) { out.innerHTML = `<span class="err">Fill in one of the two.</span>`; return; }
+    const prev = ST.settings;
+    ST.settings = next;
+    out.innerHTML = `<span class="loading" style="padding:0"><span class="spin"></span>Checking with a real lookup…</span>`;
+    // PLTR is not in the watchlist, so a success here proves live lookup actually works
+    try {
+      const probe = next.workerBase ? await fromWorker("PLTR") : await fromTwelveData("PLTR");
+      saveSettings(next);
+      out.innerHTML = `<span style="color:var(--ok)">Works — ${probe.rows.length} bars for PLTR
+        to ${esc(probe.rows[probe.rows.length - 1][0])}. Saved.</span>`;
+      srcStatus(); statusLine();
+      setTimeout(() => m.classList.remove("on"), 1100);
+    } catch (e) {
+      ST.settings = prev;
+      out.innerHTML = `<span class="err">${esc(e.message)}</span>`;
+    }
+  };
+}
+
 async function init() {
+  ST.settings = loadSettings();
   // defaults into the form before anything renders
   $("rate").value = DEFAULTS.rate; $("divy").value = DEFAULTS.divYield;
   $("win").value = DEFAULTS.window; $("lam").value = DEFAULTS.lambda;
@@ -1754,6 +1891,7 @@ async function init() {
 
   // paste-your-own-data dialog
   const pm = $("pasteModal"), pmHTML = pm.querySelector(".inner").innerHTML;
+  $("srcBtn").onclick = openSource;
   $("pasteBtn").onclick = () => { pm.querySelector(".inner").innerHTML = pmHTML; pm.classList.add("on"); wirePaste(); };
   function wirePaste() {
     $("pasteCancel").onclick = () => pm.classList.remove("on");
@@ -1783,6 +1921,7 @@ async function init() {
     ? [[DATA_BRANCH_BASE, "nightly"], [SEED_BASE, "seed"]]
     : [[SEED_BASE, "seed"]];
   wireTickerBox();
+  srcStatus();
 
   // expose state for debugging and for anything else on the page; read-only by convention
   window.__VOL = { ST, ENG, setSymbol, analyse, loadSymbol };
