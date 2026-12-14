@@ -1,5 +1,50 @@
 [
  {
+  "at": "2026-12-14T07:41:45.232Z",
+  "slot": "2026-12-14T06:00:00.000Z",
+  "trigger": "schedule",
+  "lateMin": 100,
+  "posted": true,
+  "from": 1797184800000,
+  "to": 1797228000000,
+  "opportunities": 1,
+  "total": 17.02,
+  "spreadOnly": 62,
+  "thinPrints": 22,
+  "pairs": 54,
+  "best": [
+   {
+    "asset": "EWY",
+    "rich": "Lighter",
+    "cheap": "Hyperliquid EntropyIO",
+    "net": 17.02,
+    "grossUsd": 38.34,
+    "feeUsd": 1.79,
+    "bookUsd": 19.53,
+    "crossBps": 9.8,
+    "reason": "flipped",
+    "tIn": 1797204600000,
+    "tOut": 1797213000000,
+    "costSrc": [
+     "typical",
+     "typical"
+    ]
+   }
+  ],
+  "tweetIds": [
+   "2132380477818368261",
+   "2132380485204541862",
+   "2132380492569751891",
+   "2132380500022997080"
+  ],
+  "posts": [
+   "Same stock, two exchanges, two prices. I track 54 stock, index, FX and commodity perps on Hyperliquid and Lighter to see if those gaps can actually be traded after fees and spreads.\n\nOvernight (18:00–06:00 UTC): one trade cleared the bar, in EWY.",
+   "EWY: Lighter traded 0.26% above Hyperliquid's EntropyIO listing for 1h+ during US after-hours, peaking at 0.47%.\n\nShort Lighter at $140.83, long EntropyIO at $140.46. The gap closed and overshot by 0.12% within 2.3h.\n\nOn $10k a side: +$38 gross, −$22 fees and spread (est.), +$…",
+   "Funding: EWY paid -105% a year on Lighter vs -310% on XYZ. Shorts pay on both venues: a crowded short. The carry is worth ≈$56/day per $10k, but the price gap between those two swung 0.69% (≈$69) in the same 12h.\n\nPattern: 10 of the last 17 trades started during the weekend.",
+   "Scorecard, last 3 days: 17 trades, 4 profitable, −$366 net on $10k a side.\n\nThe rule: at least 0.10% left after crossing both order books, held for an hour, real volume on both sides, closed the same day. Market orders, fees included.\n\nSimulated, not advice."
+  ]
+ },
+ {
   "at": "2026-12-13T21:06:02.201Z",
   "slot": "2026-12-13T18:00:00.000Z",
   "trigger": "schedule",
