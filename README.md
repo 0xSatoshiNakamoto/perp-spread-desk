@@ -14,6 +14,56 @@ colour = the fill gap right now (green fillable, amber fillable under the entry 
 grey inside the spreads); moons = venues. Drag to turn, scroll or pinch to zoom, click for live details.
 Plain 2D canvas with a small perspective projection, no 3D library.
 
+## Volatility desk
+
+`vol/` is a second, self-contained page at
+**https://0xsatoshinakamoto.github.io/perp-spread-desk/vol/** for option valuation and volatility
+research. Same conventions as the rest of the site: one page, plain ES modules, no build step, no keys.
+
+**Measuring volatility.** Eight estimators run at once over the same window — close-to-close, zero-mean,
+Parkinson, Garman-Klass, Rogers-Satchell, Yang-Zhang, EWMA, and a GARCH(1,1) fitted by maximum likelihood
+in the browser. Each is shown with a standard error, because the honest output is a range. The page measures
+what share of each asset's variance arrives overnight and dims the three range estimators when that share is
+large: they only see the intraday session, so on a metal ETF they read roughly half of the truth, while on a
+single stock they are fine.
+
+**Pricing.** Black-Scholes on the forward, every Greek including vanna, volga and charm, an implied-vol
+solver, and three clocks — calendar, trading-day and a volatility-time clock that lets you weight event days.
+Picking different models gives different prices; the spread between them is displayed as the headline number
+rather than hidden behind an average.
+
+**The surface** is generated, not fitted to quotes the page does not have. It takes the asset's own measured
+skewness and excess kurtosis, aggregates them to each expiry (skew shrinks as 1/√n, excess kurtosis as 1/n),
+prices each strike through a Gram-Charlier expansion, and inverts back through Black-Scholes. Every expiry is
+checked for static arbitrage and the moments are damped until the price curve is clean; where the expansion
+still bends the wrong way in the wing, the page says so instead of drawing it.
+
+**The desk screen** ranks the whole watchlist on one day's data: realized volatility, where it sits in that
+asset's own historical cone, the GARCH forecast and how far it disagrees with today, term-structure slope and
+inversions, 25-delta skew, and vol-of-vol. Type implied volatilities from your broker into the last column
+and it becomes a variance-risk-premium screen. There is no option chain in the repo, so that column is the
+only place real market implied volatility enters — the page will not invent it.
+
+### Data
+
+Browsers cannot call a market-data host directly; none send the CORS header that would allow it. So:
+
+- `.github/workflows/vol-data.yml` runs after the US close on weekdays, fetches daily OHLC for every symbol in
+  `vol/tickers.json`, and commits it to the **`data` branch** under `vol/` — the same split the order-book
+  recorder uses, so data commits never touch the site. The page reads it from `raw.githubusercontent.com`,
+  which does serve with permissive CORS, and falls back to the seed committed in `vol/data/`.
+- **Add a symbol:** edit `vol/tickers.json`. For a one-off, run the workflow by hand from the Actions tab and
+  type the symbol into the input.
+- **Any symbol, live:** the worker exposes `GET /vol/chart/<SYMBOL>` with CORS. Deploy it, then set
+  `WORKER_BASE` in `vol/config.js`. Left empty, the page works from the watchlist alone.
+- **Anything else:** paste `Date,Open,High,Low,Close` CSV straight into the sidebar.
+
+### Checking the maths
+
+`node vol/engine.test.mjs` re-runs the reference checks: all eight estimators against independently computed
+values, every Greek against a central finite difference, implied vol round-tripping to 1e-6, Gram-Charlier
+reducing exactly to Black-Scholes at zero moments, and the generated surface being free of static arbitrage.
+
 ## Arb scanner
 
 Eight rule-based agents run in the browser and follow a gap-trading rule:

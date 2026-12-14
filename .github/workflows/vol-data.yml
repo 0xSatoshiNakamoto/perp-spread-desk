@@ -1,0 +1,55 @@
+# Refreshes daily OHLC for the volatility desk's watchlist (vol/tickers.json).
+# Data lives on the "data" branch under vol/, so these commits never touch the site,
+# exactly like the order-book recorder. The site reads it over raw.githubusercontent.com,
+# which serves with permissive CORS, and falls back to the seed committed in vol/data/.
+#
+# Add a symbol: edit vol/tickers.json. Want one right now without editing anything?
+# Actions tab -> "Vol data" -> "Run workflow" -> type the symbol.
+name: Vol data
+
+on:
+  schedule:
+    - cron: "25 23 * * 1-5"     # after the US close, weekdays
+  workflow_dispatch:
+    inputs:
+      symbols:
+        description: "Extra symbols to fetch this run, comma separated (e.g. PLTR,SMCI)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vol-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check out the data branch
+        uses: actions/checkout@v4
+        with:
+          ref: data
+          path: databranch
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch OHLC
+        run: node vol/fetch-data.mjs --out databranch/vol --range 5y --symbols "${{ github.event.inputs.symbols }}"
+
+      - name: Save
+        working-directory: databranch
+        run: |
+          git config user.name "perp-spread-desk-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add vol
+          git diff --cached --quiet || (git commit -q -m "Vol data $(date -u +%Y-%m-%dT%H:%MZ)" && (git push -q || (git pull -q --rebase && git push -q)))
