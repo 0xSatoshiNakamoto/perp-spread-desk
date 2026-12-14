@@ -6,7 +6,7 @@
 <!-- Security policy: the page runs only its own modules, and may only talk to the nightly
      data on raw.githubusercontent.com and this repo's own Cloudflare Worker (set in config.js).
      No accounts, no keys, no user data: it reads public price history and nothing else. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://*.workers.dev; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://raw.githubusercontent.com https://*.workers.dev https://api.twelvedata.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Volatility Desk</title>
 <meta name="description" content="Volatility estimation, option pricing and a generated volatility surface. Eight estimators, GARCH forecasting, and a rich/cheap screen across a watchlist.">
@@ -232,6 +232,12 @@ details .body { padding: 0 12px 12px; color: var(--muted); font-size: 12.5px; li
 
 <div class="shell">
 <aside class="side">
+  <div class="grp">
+    <h4>Data source</h4>
+    <div id="srcStatus" class="hint" style="margin-top:0"></div>
+    <button class="btn ghost" id="srcBtn" type="button" style="margin-top:7px">Set up live tickers…</button>
+  </div>
+
   <div class="grp">
     <h4>Underlying</h4>
     <div class="field"><label for="spot">Spot <span id="spotSrc" class="hint" style="display:inline"></span></label><input type="number" id="spot" step="0.01"></div>
