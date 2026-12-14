@@ -1,0 +1,11 @@
+{
+  "_comment": "Watchlist for the volatility desk. The nightly workflow fetches daily OHLC for every symbol here and writes it to the `data` branch under vol/. Add a symbol and the next run picks it up; or run the workflow by hand from the Actions tab with a one-off symbol.",
+  "groups": {
+    "Index":      ["SPY", "QQQ", "IWM", "DIA"],
+    "Mega cap":   ["AAPL", "MSFT", "NVDA", "AMZN", "META", "GOOGL", "TSLA"],
+    "Rates":      ["TLT", "IEF", "HYG"],
+    "Commodity":  ["GLD", "SLV", "USO", "UNG", "CPER"],
+    "Crypto":     ["COIN", "MSTR", "IBIT"],
+    "High vol":   ["BB", "GME", "AMC"]
+  }
+}

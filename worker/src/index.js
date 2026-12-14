@@ -102,6 +102,64 @@ export class Watcher extends DurableObject {
   }
 }
 
+
+// ---------------------------------------------------------------------------
+// Volatility desk: daily OHLC for any symbol, with CORS so the static site can
+// read it. Browsers cannot call a market-data host directly (no CORS header is
+// sent), which is the only reason this route exists. It forwards nothing from
+// the caller but the symbol, caches for an hour at the edge, and is read-only.
+// ---------------------------------------------------------------------------
+const VOL_ORIGINS = new Set([
+  "https://0xsatoshinakamoto.github.io",
+  "http://localhost:8000",
+  "http://127.0.0.1:8000",
+]);
+const corsFor = origin => ({
+  "Access-Control-Allow-Origin": VOL_ORIGINS.has(origin) ? origin : "https://0xsatoshinakamoto.github.io",
+  "Access-Control-Allow-Methods": "GET,OPTIONS",
+  "Access-Control-Max-Age": "86400",
+  Vary: "Origin",
+});
+
+async function volChart(symbol, range, origin) {
+  const headers = { ...corsFor(origin), "Content-Type": "application/json", "Cache-Control": "public, max-age=3600" };
+  if (!/^[A-Za-z0-9.^=-]{1,12}$/.test(symbol))
+    return new Response(JSON.stringify({ error: "bad symbol" }), { status: 400, headers });
+  if (!/^(1y|2y|5y|10y|max)$/.test(range)) range = "5y";
+
+  const url = `https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(symbol)}?range=${range}&interval=1d`;
+  const upstream = await fetch(url, {
+    headers: { "User-Agent": "perp-spread-desk/vol-lab", Accept: "application/json" },
+    cf: { cacheTtl: 3600, cacheEverything: true },
+  });
+  if (!upstream.ok)
+    return new Response(JSON.stringify({ error: `upstream HTTP ${upstream.status}` }), { status: 502, headers });
+
+  const j = await upstream.json();
+  const res = j?.chart?.result?.[0];
+  if (!res?.timestamp)
+    return new Response(JSON.stringify({ error: "symbol not found" }), { status: 404, headers });
+
+  const q = res.indicators.quote[0], rows = [];
+  for (let i = 0; i < res.timestamp.length; i++) {
+    const o = q.open[i], h = q.high[i], l = q.low[i], c = q.close[i];
+    if (![o, h, l, c].every(v => typeof v === "number" && isFinite(v) && v > 0) || h < l) continue;
+    rows.push([new Date(res.timestamp[i] * 1000).toISOString().slice(0, 10),
+               +o.toFixed(4), +h.toFixed(4), +l.toFixed(4), +c.toFixed(4)]);
+  }
+  if (rows.length < 60)
+    return new Response(JSON.stringify({ error: `only ${rows.length} usable bars` }), { status: 422, headers });
+
+  return new Response(JSON.stringify({
+    symbol: res.meta.symbol || symbol,
+    name: res.meta.longName || res.meta.shortName || symbol,
+    currency: res.meta.currency || "USD",
+    exchange: res.meta.fullExchangeName || "",
+    updated: new Date().toISOString(),
+    rows,
+  }), { headers });
+}
+
 export default {
   async scheduled(event, env, ctx) {
     const t = new Date(event.scheduledTime), h = t.getUTCHours(), m = t.getUTCMinutes();
@@ -112,8 +170,22 @@ export default {
     const stub = env.WATCHER.get(env.WATCHER.idFromName("main"));
     ctx.waitUntil(stub.fetch("https://watcher/tick"));
   },
-  // GET / shows the last tick (counts and errors only, no secrets)
+  // GET /              last tick (counts and errors only, no secrets)
+  // GET /vol/chart/SYM  daily OHLC for the volatility desk, CORS-enabled
   async fetch(req, env) {
+    const url = new URL(req.url), origin = req.headers.get("Origin") || "";
+    if (url.pathname.startsWith("/vol/chart/")) {
+      if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: corsFor(origin) });
+      if (req.method !== "GET") return new Response("method not allowed", { status: 405 });
+      try {
+        return await volChart(decodeURIComponent(url.pathname.slice("/vol/chart/".length)).toUpperCase(),
+                              url.searchParams.get("range") || "5y", origin);
+      } catch (e) {
+        console.error("vol/chart", e.stack || e);
+        return new Response(JSON.stringify({ error: "fetch failed" }),
+          { status: 502, headers: { ...corsFor(origin), "Content-Type": "application/json" } });
+      }
+    }
     const stub = env.WATCHER.get(env.WATCHER.idFromName("main"));
     return stub.fetch("https://watcher/status");
   },

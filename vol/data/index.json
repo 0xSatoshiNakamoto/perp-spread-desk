@@ -1,0 +1,232 @@
+{
+ "updated": "2026-12-14T12:19:13.195Z",
+ "range": "5y",
+ "count": 25,
+ "symbols": [
+  {
+   "symbol": "AAPL",
+   "name": "Apple Inc.",
+   "group": "Mega cap",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 338.65
+  },
+  {
+   "symbol": "AMC",
+   "name": "AMC Entertainment Holdings, Inc.",
+   "group": "High vol",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 3.68
+  },
+  {
+   "symbol": "AMZN",
+   "name": "Amazon.com, Inc.",
+   "group": "Mega cap",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 252.39
+  },
+  {
+   "symbol": "BB",
+   "name": "BlackBerry Limited",
+   "group": "High vol",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 10.55
+  },
+  {
+   "symbol": "COIN",
+   "name": "Coinbase Global, Inc.",
+   "group": "Crypto",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 97.53
+  },
+  {
+   "symbol": "CPER",
+   "name": "United States Copper Index Fund, LP",
+   "group": "Commodity",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 32.49
+  },
+  {
+   "symbol": "DIA",
+   "name": "State Street SPDR Dow Jones Industrial Average ETF Trust",
+   "group": "Index",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 490.21
+  },
+  {
+   "symbol": "GLD",
+   "name": "SPDR Gold Shares",
+   "group": "Commodity",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 340.79
+  },
+  {
+   "symbol": "GME",
+   "name": "GameStop Corp.",
+   "group": "High vol",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 20.8
+  },
+  {
+   "symbol": "GOOGL",
+   "name": "Alphabet Inc.",
+   "group": "Mega cap",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 268.85
+  },
+  {
+   "symbol": "HYG",
+   "name": "iShares iBoxx $ High Yield Corporate Bond ETF",
+   "group": "Rates",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 76.12
+  },
+  {
+   "symbol": "IBIT",
+   "name": "iShares Bitcoin Trust ETF",
+   "group": "Crypto",
+   "bars": 733,
+   "from": "2024-01-11",
+   "to": "2026-12-11",
+   "last": 26.28
+  },
+  {
+   "symbol": "IEF",
+   "name": "iShares 7-10 Year Treasury Bond ETF",
+   "group": "Rates",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 91.73
+  },
+  {
+   "symbol": "IWM",
+   "name": "iShares Russell 2000 ETF",
+   "group": "Index",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 263.25
+  },
+  {
+   "symbol": "META",
+   "name": "Meta Platforms, Inc.",
+   "group": "Mega cap",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 687.34
+  },
+  {
+   "symbol": "MSFT",
+   "name": "Microsoft Corporation",
+   "group": "Mega cap",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 439.91
+  },
+  {
+   "symbol": "MSTR",
+   "name": "Strategy Inc",
+   "group": "Crypto",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 60.16
+  },
+  {
+   "symbol": "NVDA",
+   "name": "NVIDIA Corporation",
+   "group": "Mega cap",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 127.53
+  },
+  {
+   "symbol": "QQQ",
+   "name": "Invesco QQQ Trust",
+   "group": "Index",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 640.57
+  },
+  {
+   "symbol": "SLV",
+   "name": "iShares Silver Trust",
+   "group": "Commodity",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 39.32
+  },
+  {
+   "symbol": "SPY",
+   "name": "State Street SPDR S&P 500 ETF Trust",
+   "group": "Index",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 705.29
+  },
+  {
+   "symbol": "TLT",
+   "name": "iShares 20+ Year Treasury Bond ETF",
+   "group": "Rates",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 81.78
+  },
+  {
+   "symbol": "TSLA",
+   "name": "Tesla, Inc.",
+   "group": "Mega cap",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 349.17
+  },
+  {
+   "symbol": "UNG",
+   "name": "United States Natural Gas Fund, LP",
+   "group": "Commodity",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 11.26
+  },
+  {
+   "symbol": "USO",
+   "name": "United States Oil Fund, LP",
+   "group": "Commodity",
+   "bars": 1255,
+   "from": "2021-12-13",
+   "to": "2026-12-11",
+   "last": 128.87
+  }
+ ]
+}
