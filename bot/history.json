@@ -1,5 +1,32 @@
 [
  {
+  "at": "2026-12-17T21:59:10.184Z",
+  "slot": "2026-12-17T18:00:00.000Z",
+  "trigger": "schedule",
+  "lateMin": 237,
+  "posted": true,
+  "from": 1797487200000,
+  "to": 1797530400000,
+  "opportunities": 0,
+  "total": 0,
+  "spreadOnly": 89,
+  "thinPrints": 3,
+  "pairs": 75,
+  "best": [],
+  "tweetIds": [
+   "2133683417099145559",
+   "2133683424502190476",
+   "2133683431934488868",
+   "2133683439429714421"
+  ],
+  "posts": [
+   "Same stock, two exchanges, two prices. I track 75 stock, index, FX and commodity perps on Hyperliquid and Lighter to see if those gaps can actually be traded after fees and spreads.\n\nDaytime (06:00–18:00 UTC): nothing cleared the bar. The gaps that showed up were too small to s…",
+   "Closest miss: MRNA, XYZ vs Lighter, held a 0.19% gap for an hour but needed 0.21% to pay for crossing both books.",
+   "Funding: STRC paid 8% a year on XYZ vs -62% on Lighter. The carry is worth ≈$19/day per $10k, but the price gap between those two swung 0.50% (≈$50) in the same 12h.\n\nPattern: 4 of the last 5 trades started during US after-hours.",
+   "Scorecard, last 3 days: 5 trades, 5 profitable, +$393 net on $10k a side.\n\nThe rule: at least 0.10% left after crossing both order books, held for an hour, real volume on both sides, closed the same day. Market orders, fees included.\n\nSimulated, not advice."
+  ]
+ },
+ {
   "at": "2026-12-16T08:29:32.281Z",
   "slot": "2026-12-16T06:00:00.000Z",
   "trigger": "schedule",
