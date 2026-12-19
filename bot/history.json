@@ -1,5 +1,30 @@
 [
  {
+  "at": "2026-12-19T21:09:57.862Z",
+  "slot": "2026-12-19T18:00:00.000Z",
+  "trigger": "schedule",
+  "lateMin": 189,
+  "posted": true,
+  "from": 1797660000000,
+  "to": 1797703200000,
+  "opportunities": 0,
+  "total": 0,
+  "spreadOnly": 27,
+  "thinPrints": 0,
+  "pairs": 45,
+  "best": [],
+  "tweetIds": [
+   "2134395817083416593",
+   "2134395824637423740",
+   "2134395832145224190"
+  ],
+  "posts": [
+   "Same stock, two exchanges, two prices. I track 45 stock, index, FX and commodity perps on Hyperliquid and Lighter to see if those gaps can actually be traded after fees and spreads.\n\nDaytime (06:00–18:00 UTC): nothing cleared the bar. The gaps that showed up were too small to s…",
+   "Closest miss: EWY, XYZ vs EntropyIO, held a 0.14% gap for an hour but needed 0.15% to pay for crossing both books.\n\nFor scale: 27 \"gaps\" in the last 3 days looked real on a price chart and weren't. 27 were just the bid/ask spread, 0 were a few trades under $10k.",
+   "Scorecard, last 3 days: 1 trade, 1 profitable, +$5 net on $10k a side.\n\nThe rule: at least 0.10% left after crossing both order books, held for an hour, real volume on both sides, closed the same day. Market orders, fees included.\n\nSimulated, not advice."
+  ]
+ },
+ {
   "at": "2026-12-18T21:51:37.952Z",
   "slot": "2026-12-18T18:00:00.000Z",
   "trigger": "schedule",
