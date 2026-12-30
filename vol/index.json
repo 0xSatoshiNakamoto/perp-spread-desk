@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29T04:43:07.459Z",
+ "updated": "2026-12-30T03:35:14.030Z",
  "range": "5y",
  "count": 25,
  "symbols": [
@@ -8,225 +8,225 @@
    "name": "Apple Inc.",
    "group": "Mega cap",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 343.76
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 343.4
   },
   {
    "symbol": "AMC",
    "name": "AMC Entertainment Holdings, Inc.",
    "group": "High vol",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 3.78
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 3.8
   },
   {
    "symbol": "AMZN",
    "name": "Amazon.com, Inc.",
    "group": "Mega cap",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 274.04
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 273.99
   },
   {
    "symbol": "BB",
    "name": "BlackBerry Limited",
    "group": "High vol",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 13.04
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 12.95
   },
   {
    "symbol": "COIN",
    "name": "Coinbase Global, Inc.",
    "group": "Crypto",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 98.08
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 96.4
   },
   {
    "symbol": "CPER",
    "name": "United States Copper Index Fund, LP",
    "group": "Commodity",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 32.56
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 32.3
   },
   {
    "symbol": "DIA",
    "name": "State Street SPDR Dow Jones Industrial Average ETF Trust",
    "group": "Index",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 504.08
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 503.8
   },
   {
    "symbol": "GLD",
    "name": "SPDR Gold Shares",
    "group": "Commodity",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 329.02
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 324.24
   },
   {
    "symbol": "GME",
    "name": "GameStop Corp.",
    "group": "High vol",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 21.5
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 21.11
   },
   {
    "symbol": "GOOGL",
    "name": "Alphabet Inc.",
    "group": "Mega cap",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 290.16
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 285.55
   },
   {
    "symbol": "HYG",
    "name": "iShares iBoxx $ High Yield Corporate Bond ETF",
    "group": "Rates",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 76.29
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 76.28
   },
   {
    "symbol": "IBIT",
    "name": "iShares Bitcoin Trust ETF",
    "group": "Crypto",
-   "bars": 743,
+   "bars": 744,
    "from": "2024-01-11",
-   "to": "2026-12-28",
-   "last": 27.52
+   "to": "2026-12-29",
+   "last": 27.11
   },
   {
    "symbol": "IEF",
    "name": "iShares 7-10 Year Treasury Bond ETF",
    "group": "Rates",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 90.72
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 90.51
   },
   {
    "symbol": "IWM",
    "name": "iShares Russell 2000 ETF",
    "group": "Index",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 267.21
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 266.58
   },
   {
    "symbol": "META",
    "name": "Meta Platforms, Inc.",
    "group": "Mega cap",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 729.11
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 722.07
   },
   {
    "symbol": "MSFT",
    "name": "Microsoft Corporation",
    "group": "Mega cap",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 463.73
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 461.84
   },
   {
    "symbol": "MSTR",
    "name": "Strategy Inc",
    "group": "Crypto",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 63.6
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 62.61
   },
   {
    "symbol": "NVDA",
    "name": "NVIDIA Corporation",
    "group": "Mega cap",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 141.85
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 140.11
   },
   {
    "symbol": "QQQ",
    "name": "Invesco QQQ Trust",
    "group": "Index",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 678.67
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 674.72
   },
   {
    "symbol": "SLV",
    "name": "iShares Silver Trust",
    "group": "Commodity",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 37.72
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 37.08
   },
   {
    "symbol": "SPY",
    "name": "State Street SPDR S&P 500 ETF Trust",
    "group": "Index",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 738.58
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 736.27
   },
   {
    "symbol": "TLT",
    "name": "iShares 20+ Year Treasury Bond ETF",
    "group": "Rates",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 79.67
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 79.45
   },
   {
    "symbol": "TSLA",
    "name": "Tesla, Inc.",
    "group": "Mega cap",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 385.83
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 384.24
   },
   {
    "symbol": "UNG",
    "name": "United States Natural Gas Fund, LP",
    "group": "Commodity",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 8.97
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 9.06
   },
   {
    "symbol": "USO",
    "name": "United States Oil Fund, LP",
    "group": "Commodity",
    "bars": 1254,
-   "from": "2021-12-29",
-   "to": "2026-12-28",
-   "last": 135.5
+   "from": "2021-12-30",
+   "to": "2026-12-29",
+   "last": 133.13
   }
  ]
 }
